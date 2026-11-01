@@ -1,4 +1,4 @@
-class_name FrondConstraints
+class_name PlaymateConstraints
 extends RefCounted
 ## Constraint checking system.
 ##
@@ -8,7 +8,7 @@ extends RefCounted
 ## Check a single constraint against tags
 ## Returns null if passed, or a violation dict if failed:
 ## { source: String, constraint: Array, failed_terms: Array, context: Dictionary }
-static func check(source: String, constraint: Array, tags: FrondTags, context: Dictionary = {}) -> Variant:
+static func check(source: String, constraint: Array, tags: PlaymateTags, context: Dictionary = {}) -> Variant:
 	var failed: Array = []
 	for term in constraint:
 		if not tags.matches_term(term):

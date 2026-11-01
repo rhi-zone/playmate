@@ -1,4 +1,4 @@
-class_name FrondEquipment
+class_name PlaymateEquipment
 extends Resource
 ## Equipment definition - items that can be equipped to body slots.
 ##
@@ -12,7 +12,7 @@ extends Resource
 ## Which body slot this equips to
 @export var slot: String = ""
 
-## Tag constraints for this slot (uses FrondConstraints query format)
+## Tag constraints for this slot (uses PlaymateConstraints query format)
 ## Example: ["hand", "!clawed"] = needs hand, can't have claws
 @export var constraints: Array[String] = []
 
@@ -35,7 +35,7 @@ extends Resource
 
 
 ## Check if this equipment can be equipped to a body
-func can_equip(body: FrondBody) -> Dictionary:
+func can_equip(body: PlaymateBody) -> Dictionary:
 	if not body.has_slot(slot):
 		return { "can_equip": false, "reason": "slot_missing", "slot": slot }
 
@@ -48,7 +48,7 @@ func can_equip(body: FrondBody) -> Dictionary:
 
 
 ## Check constraints and return violation info (for already-equipped items)
-func check_constraints(body: FrondBody) -> Variant:
+func check_constraints(body: PlaymateBody) -> Variant:
 	var effective = body.get_effective_tags(slot)
 
 	if effective.matches(constraints):
@@ -69,7 +69,7 @@ func check_constraints(body: FrondBody) -> Variant:
 	}
 
 
-func _get_failed_terms(effective: FrondTags) -> Array:
+func _get_failed_terms(effective: PlaymateTags) -> Array:
 	var failed: Array = []
 	for term in constraints:
 		if not effective.matches_term(term):
@@ -78,8 +78,8 @@ func _get_failed_terms(effective: FrondTags) -> Array:
 
 
 ## Create from dictionary (for data-driven loading)
-static func from_dict(data: Dictionary) -> FrondEquipment:
-	var eq = FrondEquipment.new()
+static func from_dict(data: Dictionary) -> PlaymateEquipment:
+	var eq = PlaymateEquipment.new()
 	eq.id = data.get("id", "")
 	eq.display_name = data.get("display_name", eq.id)
 	eq.description = data.get("description", "")
@@ -94,14 +94,14 @@ static func from_dict(data: Dictionary) -> FrondEquipment:
 
 ## Equipped items container - manages equipment on a body
 class Loadout extends RefCounted:
-	var _equipped: Dictionary = {}  # slot -> FrondEquipment
-	var _body: FrondBody
+	var _equipped: Dictionary = {}  # slot -> PlaymateEquipment
+	var _body: PlaymateBody
 
-	func _init(body: FrondBody) -> void:
+	func _init(body: PlaymateBody) -> void:
 		_body = body
 
 	## Equip an item (returns success info)
-	func equip(item: FrondEquipment) -> Dictionary:
+	func equip(item: PlaymateEquipment) -> Dictionary:
 		var check = item.can_equip(_body)
 		if not check.can_equip:
 			return check

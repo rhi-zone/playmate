@@ -1,16 +1,16 @@
-class_name FrondSnapshots
+class_name PlaymateSnapshots
 extends RefCounted
 ## Optional snapshot system for body state reversibility.
 ##
 ## Saves and restores body state (base tags + TF stack).
 ## Use when you need undo/revert functionality.
-## Composable - doesn't modify FrondBody, just observes and restores.
+## Composable - doesn't modify PlaymateBody, just observes and restores.
 
-var _body: FrondBody
+var _body: PlaymateBody
 var _snapshots: Dictionary = {}  # name -> snapshot data
 
 
-func _init(body: FrondBody) -> void:
+func _init(body: PlaymateBody) -> void:
 	_body = body
 
 
@@ -156,7 +156,7 @@ func _apply(snapshot: Dictionary) -> void:
 
 	# Restore base slots
 	for slot in snapshot.base_slots:
-		_body.set_base_tags(slot, FrondTags.new(snapshot.base_slots[slot]))
+		_body.set_base_tags(slot, PlaymateTags.new(snapshot.base_slots[slot]))
 
 	# Restore transformations
 	for tf in snapshot.transformations:

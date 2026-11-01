@@ -1,4 +1,4 @@
-class_name FrondTags
+class_name PlaymateTags
 extends RefCounted
 ## Tag-based query system for constraint checking.
 ##
@@ -16,12 +16,12 @@ func _init(initial_tags: Array = []) -> void:
 		_tags[String(tag)] = true
 
 
-func add(tag: String) -> FrondTags:
+func add(tag: String) -> PlaymateTags:
 	_tags[tag] = true
 	return self
 
 
-func remove(tag: String) -> FrondTags:
+func remove(tag: String) -> PlaymateTags:
 	_tags.erase(tag)
 	return self
 
@@ -75,8 +75,8 @@ func to_array() -> Array[String]:
 	return result
 
 
-func duplicate() -> FrondTags:
-	var copy = FrondTags.new()
+func duplicate() -> PlaymateTags:
+	var copy = PlaymateTags.new()
 	copy._tags = _tags.duplicate()
 	return copy
 

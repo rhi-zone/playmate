@@ -1,4 +1,4 @@
-class_name FrondBody
+class_name PlaymateBody
 extends RefCounted
 ## Body system with slots, base state, and transformation stack.
 ##
@@ -6,7 +6,7 @@ extends RefCounted
 ## Transformations modify tags additively.
 ## Effective tags = base + transformation effects.
 
-## Slot data: { slot_name: FrondTags }
+## Slot data: { slot_name: PlaymateTags }
 var _base_slots: Dictionary = {}
 
 ## Active transformations: Array of transformation dicts
@@ -17,21 +17,21 @@ var _transformations: Array = []
 func _init(slots: Dictionary = {}) -> void:
 	for slot_name in slots:
 		var tags = slots[slot_name]
-		if tags is FrondTags:
+		if tags is PlaymateTags:
 			_base_slots[slot_name] = tags
 		elif tags is Array:
-			_base_slots[slot_name] = FrondTags.new(tags)
+			_base_slots[slot_name] = PlaymateTags.new(tags)
 
 
 ## Get base tags for a slot (unmodified by TFs)
-func get_base_tags(slot: String) -> FrondTags:
+func get_base_tags(slot: String) -> PlaymateTags:
 	if not _base_slots.has(slot):
-		return FrondTags.new()
+		return PlaymateTags.new()
 	return _base_slots[slot].duplicate()
 
 
 ## Get effective tags for a slot (base + TF modifications)
-func get_effective_tags(slot: String) -> FrondTags:
+func get_effective_tags(slot: String) -> PlaymateTags:
 	var tags = get_base_tags(slot)
 
 	for tf in _transformations:
@@ -57,13 +57,13 @@ func has_slot(slot: String) -> bool:
 
 
 ## Add a new slot with base tags
-func add_slot(slot: String, tags: Array = []) -> FrondBody:
-	_base_slots[slot] = FrondTags.new(tags)
+func add_slot(slot: String, tags: Array = []) -> PlaymateBody:
+	_base_slots[slot] = PlaymateTags.new(tags)
 	return self
 
 
 ## Modify base tags directly (low-level)
-func set_base_tags(slot: String, tags: FrondTags) -> FrondBody:
+func set_base_tags(slot: String, tags: PlaymateTags) -> PlaymateBody:
 	_base_slots[slot] = tags
 	return self
 
@@ -88,7 +88,7 @@ func apply_permanent(tf: Dictionary) -> Dictionary:
 	return { "success": true }
 
 
-## Apply a FrondTransformation resource permanently to base state.
+## Apply a PlaymateTransformation resource permanently to base state.
 ## Checks requirements/conflicts before applying.
 ## NOTE: Conflict resolution (via tf_def.get_conflicts()) is caller's responsibility.
 func apply_transformation_permanent(tf_def: Resource) -> Dictionary:
@@ -107,7 +107,7 @@ func apply_transformation_permanent(tf_def: Resource) -> Dictionary:
 
 ## Apply a transformation
 ## tf: { id: String, slot: String, add_tags: Array, remove_tags: Array, duration: float or null }
-func apply_transformation(tf: Dictionary) -> FrondBody:
+func apply_transformation(tf: Dictionary) -> PlaymateBody:
 	# Validate required fields
 	assert(tf.has("id"), "Transformation must have 'id'")
 	assert(tf.has("slot"), "Transformation must have 'slot'")

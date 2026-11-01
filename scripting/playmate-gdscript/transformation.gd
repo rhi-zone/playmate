@@ -1,4 +1,4 @@
-class_name FrondTransformation
+class_name PlaymateTransformation
 extends Resource
 ## Transformation definition - a template for body modifications.
 ##
@@ -49,7 +49,7 @@ func get_relationship(other_tf_id: String) -> Variant:
 ## - incoming_says: what THIS TF thinks about the existing one (or null)
 ## - existing_says: what the EXISTING TF thinks about this one (or null)
 ## Game logic decides how to resolve based on both perspectives.
-func get_conflicts(body: FrondBody) -> Array:
+func get_conflicts(body: PlaymateBody) -> Array:
 	var result: Array = []
 	for tf in body.get_transformations():
 		var incoming_says = get_relationship(tf.id)
@@ -67,16 +67,16 @@ func get_conflicts(body: FrondBody) -> Array:
 
 
 ## Get what an existing TF dict thinks about another TF id.
-## Existing TFs may have a "source" reference to their FrondTransformation definition.
+## Existing TFs may have a "source" reference to their PlaymateTransformation definition.
 static func _get_existing_relationship(existing_tf: Dictionary, other_id: String) -> Variant:
 	var source = existing_tf.get("source")
-	if source == null or not source is FrondTransformation:
+	if source == null or not source is PlaymateTransformation:
 		return null
 	return source.get_relationship(other_id)
 
 
 ## Check if this TF can be applied to a body slot
-func can_apply(body: FrondBody) -> Dictionary:
+func can_apply(body: PlaymateBody) -> Dictionary:
 	if not body.has_slot(slot):
 		return { "can_apply": false, "reason": "slot_missing", "slot": slot }
 
@@ -99,7 +99,7 @@ func can_apply(body: FrondBody) -> Dictionary:
 ## NOTE: This does NOT handle conflict resolution - call get_conflicts() first
 ## and resolve them according to your game's policy before calling apply().
 ## Returns the applied transformation dict, or null if can't apply.
-func apply(body: FrondBody, duration_override: float = -1.0) -> Variant:
+func apply(body: PlaymateBody, duration_override: float = -1.0) -> Variant:
 	var check = can_apply(body)
 	if not check.can_apply:
 		return null
@@ -120,8 +120,8 @@ func apply(body: FrondBody, duration_override: float = -1.0) -> Variant:
 
 
 ## Create a transformation definition from a dictionary (for data-driven loading)
-static func from_dict(data: Dictionary) -> FrondTransformation:
-	var tf = FrondTransformation.new()
+static func from_dict(data: Dictionary) -> PlaymateTransformation:
+	var tf = PlaymateTransformation.new()
 	tf.id = data.get("id", "")
 	tf.display_name = data.get("display_name", tf.id)
 	tf.description = data.get("description", "")

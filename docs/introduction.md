@@ -14,7 +14,7 @@ Playmate is a library of runtime game mechanics - composable primitives for game
 - Not a game engine
 - Not a framework that dictates structure
 - Not physics simulation (use Rapier for that)
-- Not procgen (see [Resin](https://github.com/pterror/resin) for that)
+- Not procgen (see [Unshape](https://github.com/rhi-zone/unshape) for that)
 
 ## Primitives
 
@@ -29,9 +29,9 @@ Playmate is a library of runtime game mechanics - composable primitives for game
 ## Scope
 
 **Playmate** = Runtime mechanics (runs every frame)
-**Resin** = Generation (computation graphs, lazy eval)
+**Unshape** = Generation (computation graphs, lazy eval)
 
-The split: Resin generates, Playmate runs.
+The split: Unshape generates, Playmate runs.
 
 ## Philosophy
 

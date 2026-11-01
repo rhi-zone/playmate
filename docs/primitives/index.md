@@ -18,4 +18,4 @@ Follow, orbit, and first-person camera math.
 
 **Coming soon:** Timing, Pathfinding, Spatial queries, Stats, Inventory
 
-**Looking for procgen?** See [Resin](https://github.com/pterror/resin) for computation-graph-based generation (WFC, noise, dungeon gen, etc.)
+**Looking for procgen?** See [Unshape](https://github.com/rhi-zone/unshape) for computation-graph-based generation (WFC, noise, dungeon gen, etc.)

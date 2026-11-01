@@ -11,7 +11,7 @@
 
 **Multi-engine:** Support Godot, Bevy, Unity, Love2D, custom engines.
 
-**Resin** = Computation-graph-based generation (separate project)
+**Unshape** = Computation-graph-based generation (separate project)
 
 ## Architecture
 
@@ -207,9 +207,9 @@ Universal patterns, language-agnostic explanations.
 - [ ] Documentation site (VitePress)
 - [ ] Examples per engine
 
-## For Resin
+## For Unshape
 
-These belong in resin (graph-based generation), not frond:
+These belong in unshape (graph-based generation), not playmate:
 
 - [ ] WFC (2D simple tiled, overlapping, 3D)
 - [ ] Dungeon generation (room placement, corridors)

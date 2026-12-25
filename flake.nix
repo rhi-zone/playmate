@@ -21,9 +21,6 @@
             rust-analyzer
             clippy
             rustfmt
-            # Fast linker for incremental builds
-            mold
-            clang
             # Godot
             godot_4
             # Linux game dev dependencies
